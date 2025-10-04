@@ -1,0 +1,27 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+      - name: Build (Graduate)
+        run: mvn -B -q -f graduate-service/pom.xml clean verify
+      - name: Build (Achievements)
+        run: mvn -B -q -f achievements-service/pom.xml clean verify
+      - name: Build (Career)
+        run: mvn -B -q -f career-service/pom.xml clean verify
+      - name: Build (Network)
+        run: mvn -B -q -f network-service/pom.xml clean verify
